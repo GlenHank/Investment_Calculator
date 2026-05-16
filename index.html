@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Investment Garden</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Investment return planner</p>
+          <h1 id="page-title">Investment Garden</h1>
+          <p class="intro">Plan monthly savings, grow them with an annual return, and save your favorite scenarios for later.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="sprout sprout-one">
+            <span></span>
+          </div>
+          <div class="sprout sprout-two">
+            <span></span>
+          </div>
+          <div class="coin-stack">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Investment calculator">
+        <form class="panel input-panel" id="calculator-form">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Your plan</p>
+              <h2>Calculate growth</h2>
+            </div>
+            <button class="icon-button" id="reset-button" type="button" title="Reset values" aria-label="Reset values">↺</button>
+          </div>
+
+          <label>
+            <span>Plan name</span>
+            <input id="plan-name" type="text" maxlength="40" placeholder="My future fund" autocomplete="off">
+          </label>
+
+          <div class="field-grid">
+            <label>
+              <span>Starting balance</span>
+              <div class="money-input">
+                <b>$</b>
+                <input id="initial-amount" type="number" min="0" step="100" value="1000">
+              </div>
+            </label>
+
+            <label>
+              <span>Monthly saving</span>
+              <div class="money-input">
+                <b>$</b>
+                <input id="monthly-saving" type="number" min="0" step="50" value="500">
+              </div>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Annual return</span>
+              <div class="money-input suffix">
+                <input id="annual-return" type="number" min="-99" max="100" step="0.1" value="7">
+                <b>%</b>
+              </div>
+            </label>
+
+            <label>
+              <span>Years</span>
+              <div class="stepper">
+                <button type="button" data-step-years="-1" aria-label="Decrease years">−</button>
+                <input id="years" type="number" min="1" max="60" step="1" value="30">
+                <button type="button" data-step-years="1" aria-label="Increase years">+</button>
+              </div>
+            </label>
+          </div>
+
+          <label class="toggle-row">
+            <input id="deposit-timing" type="checkbox">
+            <span>Deposit at the start of each month</span>
+          </label>
+
+          <button class="primary-action" id="save-button" type="button">Save this plan</button>
+        </form>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Projection</p>
+              <h2 id="results-title">Growth preview</h2>
+            </div>
+            <p class="updated-pill" id="updated-pill">Live</p>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card coral">
+              <span>Final balance</span>
+              <strong id="final-balance">$0</strong>
+            </article>
+            <article class="summary-card mint">
+              <span>Total saved</span>
+              <strong id="total-saved">$0</strong>
+            </article>
+            <article class="summary-card butter">
+              <span>Investment return</span>
+              <strong id="total-return">$0</strong>
+            </article>
+          </div>
+
+          <div class="chart-frame">
+            <canvas id="growth-chart" width="900" height="420" aria-label="Investment growth chart" role="img"></canvas>
+          </div>
+        </section>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel table-panel" aria-labelledby="table-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Year by year</p>
+              <h2 id="table-title">Balance milestones</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Balance</th>
+                  <th>Saved</th>
+                  <th>Return</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel saved-panel" aria-labelledby="saved-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Future checks</p>
+              <h2 id="saved-title">Saved plans</h2>
+            </div>
+            <button class="ghost-button" id="clear-saved" type="button">Clear</button>
+          </div>
+          <div id="saved-plans" class="saved-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="saved-plan-template">
+      <article class="saved-item">
+        <button class="saved-main" type="button">
+          <strong></strong>
+          <span></span>
+        </button>
+        <button class="icon-button delete-plan" type="button" title="Delete plan" aria-label="Delete plan">×</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
